@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MindShift</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="stage">
+    <div class="phone-shell" id="app-shell">
+
+      <!-- Main Content Views -->
+      <main class="viewport">
+        <!-- HOME VIEW: Clean mobile-first One Screen - One Action -->
+        <section class="view active" id="view-home" aria-label="Головний екран SOS">
+          <div class="hero-copy">
+            <h1>Що зараз відчуваєш?</h1>
+            <p>Один дотик — миттєва підтримка без зайвого тексту.</p>
+          </div>
+
+          <button class="sos-hero-btn" id="btn-sos-instant" type="button">
+            <span class="sos-pulse" aria-hidden="true"></span>
+            <div class="sos-badge-row">
+              <span class="sos-badge" id="badge-hero-mode">1 клік • 30 сек</span>
+            </div>
+            <span class="sos-title" id="sos-hero-title">Мені просто погано</span>
+            <span class="sos-desc" id="sos-hero-desc">Запустити фізіологічний зітх прямо зараз</span>
+          </button>
+
+          <div class="symptom-list" role="list" aria-label="Вибір за фізичними симптомами">
+            <button class="symptom-card" data-action="breath-478" type="button">
+              <div class="symptom-icon mint" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 20C12 20 4 14.36 4 8.8C4 6.15 6.08 4 8.65 4C10.17 4 11.52 4.74 12 5.88C12.48 4.74 13.83 4 15.35 4C17.92 4 20 6.15 20 8.8C20 14.36 12 20 12 20Z"
+                    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="symptom-body">
+                <strong>Калатає серце / важко дихати</strong>
+                <span>Дихання 4-7-8, квадрат 4-4-4-4, зітх + звук дощу</span>
+              </div>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button class="symptom-card" data-action="grounding" type="button">
+              <div class="symptom-icon sky" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="12" cy="12" r="3" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="symptom-body">
+                <strong>Думки крутяться по колу</strong>
+                <span>Заземлення «5-4-3-2-1», вивантаження думок, перезапуск тіла</span>
+              </div>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- BREATHING VIEW: Single clean breathing step (Sigh / 4-7-8 / Box) -->
+        <section class="view" id="view-breath" aria-label="Дихальний тренажер">
+          <div class="view-header">
+            <button class="back-btn" id="btn-breath-back" type="button">← Назад</button>
+            <div class="header-right-pills">
+              <button class="mini-pill-btn" id="btn-breath-duration" type="button" title="Тривалість">3 цикли</button>
+            </div>
+          </div>
+
+          <div class="exercise-meta-bar">
+            <strong class="exercise-name" id="breath-title-label">Фізіологічний зітх</strong>
+            <span class="cycle-counter" id="breath-cycle-label">Цикл 1 з 3</span>
+          </div>
+
+          <div class="breath-stage">
+            <div class="breath-orb-wrap">
+              <svg class="breath-progress-svg" viewBox="0 0 232 232" aria-hidden="true">
+                <circle class="breath-track" cx="116" cy="116" r="108" />
+                <circle class="breath-arc" id="breath-arc" cx="116" cy="116" r="108" />
+              </svg>
+              <div class="breath-ring-outer" id="breath-orb">
+                <div class="breath-ring-inner">
+                  <span class="breath-phase" id="breath-phase-text">Приготуйся</span>
+                  <span class="breath-timer" id="breath-timer-text">•</span>
+                </div>
+              </div>
+            </div>
+            <p class="breath-hint" id="breath-hint-text">Подвійний вдих носом, довгий плавний видих ротом.</p>
+          </div>
+
+          <div class="breath-controls">
+            <div class="toggle-row three-cols">
+              <button class="toggle-pill active" id="btn-toggle-haptic" type="button">
+                <span>Вібро</span>
+                <strong id="haptic-state">Увімк</strong>
+              </button>
+              <button class="toggle-pill" id="btn-toggle-sound" type="button">
+                <span>Сигнал</span>
+                <strong id="sound-state">Вимк</strong>
+              </button>
+              <button class="toggle-pill" id="btn-toggle-noise" type="button">
+                <span>Фон</span>
+                <strong id="noise-state">Вимк</strong>
+              </button>
+            </div>
+            <div class="breath-btn-row">
+              <button class="secondary-btn" id="btn-breath-pause" type="button">Пауза</button>
+              <button class="primary-finish-btn" id="btn-breath-finish" type="button">Завершити</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GROUNDING VIEW: 5-4-3-2-1 -->
+        <section class="view" id="view-grounding" aria-label="Заземлення 5-4-3-2-1">
+          <div class="view-header">
+            <button class="back-btn" id="btn-grounding-back" type="button">← Назад</button>
+            <div class="header-right-pills">
+              <span class="cycle-counter" id="grounding-step-badge">Крок 1 з 5</span>
+            </div>
+          </div>
+
+          <div class="exercise-meta-bar">
+            <strong class="exercise-name">Заземлення «5-4-3-2-1»</strong>
+            <span class="cycle-counter" id="grounding-chain-label">Вправа 2</span>
+          </div>
+
+          <div class="ground-panel">
+            <div class="grounding-progress" id="grounding-progress" aria-hidden="true"></div>
+
+            <div class="grounding-card">
+              <div class="grounding-number" id="grounding-count">5</div>
+              <h2 id="grounding-title">Знайди 5 речей навколо</h2>
+              <p id="grounding-desc">Озирнися і торкнися кружечка для кожного предмета, який бачиш.</p>
+
+              <div class="pebble-grid" id="pebble-grid"></div>
+              <div class="example-chips" id="grounding-examples"></div>
+            </div>
+
+            <div class="grounding-footer breath-btn-row">
+              <button class="secondary-btn" id="btn-grounding-finish" type="button">Завершити</button>
+              <button class="primary-finish-btn" id="btn-grounding-skip" type="button">Наступний крок →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- THOUGHT DUMP VIEW: Cognitive Offloading saved to Calendar -->
+        <section class="view" id="view-dump" aria-label="Вивантаження думок">
+          <div class="view-header">
+            <button class="back-btn" id="btn-dump-back" type="button">← Назад</button>
+            <span class="cycle-counter" id="dump-chain-label">Вправа 4</span>
+          </div>
+
+          <div class="ground-panel">
+            <div class="dump-card" id="dump-card">
+              <h2>Вивантаж те, що крутиться в голові</h2>
+              <p>Напиши 1–2 речення без фільтрів. Думка збережеться локально в календарі за сьогодні, щоб бачити свій
+                стан.</p>
+              <textarea id="dump-input" class="dump-textarea" rows="3"
+                placeholder="Наприклад: боюся не встигнути до дедлайну / крутиться тривога через завтра..."></textarea>
+
+              <div class="dump-prompts">
+                <button class="tag-chip dump-chip" type="button">Не можу контролювати все</button>
+                <button class="tag-chip dump-chip" type="button">Думки про помилки</button>
+                <button class="tag-chip dump-chip" type="button">Страх перед іспитом</button>
+              </div>
+
+              <div class="dump-mood-pick">
+                <label class="field-label">Який зараз стан? (необов'язково)</label>
+                <div class="mood-scale compact-scale" id="dump-mood-scale">
+                  <button class="mood-level dump-level" data-dump-level="1"
+                    type="button"><span>1</span><small>Важко</small></button>
+                  <button class="mood-level dump-level" data-dump-level="2"
+                    type="button"><span>2</span><small>Напруга</small></button>
+                  <button class="mood-level dump-level" data-dump-level="3"
+                    type="button"><span>3</span><small>Рівно</small></button>
+                  <button class="mood-level dump-level" data-dump-level="4"
+                    type="button"><span>4</span><small>Добре</small></button>
+                  <button class="mood-level dump-level" data-dump-level="5"
+                    type="button"><span>5</span><small>Спокій</small></button>
+                </div>
+              </div>
+
+              <div class="dump-actions">
+                <button class="primary-action-btn" id="btn-dump-release" type="button">
+                  Зберегти в календар і відпустити ✓
+                </button>
+                <button class="secondary-btn" id="btn-dump-finish" type="button">
+                  Завершити
+                </button>
+              </div>
+              <p class="dump-status hidden" id="dump-status"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- MICRO-RESET VIEW: 3-Step Body Reset -->
+        <section class="view" id="view-micro" aria-label="Перезапуск тіла">
+          <div class="view-header">
+            <button class="back-btn" id="btn-micro-back" type="button">← Назад</button>
+            <span class="cycle-counter" id="micro-chain-label">Вправа 6</span>
+          </div>
+
+          <div class="focus-card" id="micro-card">
+            <div class="focus-badge">Перезапуск тіла</div>
+            <h2>3 маленькі дії для зняття напруги</h2>
+            <div class="micro-checklist" id="micro-checklist">
+              <button class="micro-item" type="button">
+                <span class="micro-box"></span>
+                <span>Зроби ковток води або поглянь у вікно на 10 сек</span>
+              </button>
+              <button class="micro-item" type="button">
+                <span class="micro-box"></span>
+                <span>Опусти плечі й розтисни щелепу на видиху</span>
+              </button>
+              <button class="micro-item" type="button">
+                <span class="micro-box"></span>
+                <span>Зроби 3 повільні кругові рухи плечима, щоб зняти затиск</span>
+              </button>
+            </div>
+            <button class="primary-finish-btn" id="btn-micro-done" type="button">Готово, оцінити стан</button>
+          </div>
+        </section>
+
+        <!-- POST-SESSION OUTCOME VIEW -->
+        <section class="view" id="view-outcome" aria-label="Оцінка самопочуття після практики">
+          <div class="outcome-card">
+            <div class="outcome-check" aria-hidden="true">✓</div>
+            <h2>Практику завершено</h2>
+            <p class="outcome-exercise-pill" id="outcome-exercise-pill">Вправа</p>
+            <p class="outcome-question" id="outcome-question">Чи допомогла ця вправа?</p>
+
+            <div class="outcome-buttons" id="outcome-buttons">
+              <button class="outcome-btn good" data-rating="easier" type="button">
+                <strong>Так, ця вправа допомогла</strong>
+                <span>Стало легше, напруга знизилася</span>
+              </button>
+              <button class="outcome-btn next-ex" data-rating="same" type="button">
+                <strong>Ні, не допомогла — інша вправа →</strong>
+                <span>Одразу перейти до наступної техніки</span>
+              </button>
+              <button class="text-btn outcome-exit-link" id="btn-outcome-skip-home" type="button">
+                Завершити вправи і вийти на головну
+              </button>
+            </div>
+
+            <!-- Post-rating next action (after "Так, ця вправа допомогла") -->
+            <div class="outcome-feedback-box hidden" id="outcome-feedback-box">
+              <p class="feedback-saved-badge" id="feedback-saved-badge">Оцінку збережено ✓</p>
+              <div class="stack-actions">
+                <button class="primary-action-btn" id="btn-outcome-home" type="button">
+                  Завершити і на головну
+                </button>
+                <button class="secondary-btn" id="btn-outcome-mood" type="button">
+                  Відмітити стан у календарі
+                </button>
+              </div>
+            </div>
+
+            <!-- End-of-series view when user went through all exercises without relief -->
+            <div class="outcome-feedback-box hidden" id="outcome-series-end">
+              <p class="feedback-saved-badge">Ти спробував(ла) усі вправи цієї серії</p>
+              <p class="series-end-note">
+                Кожна реакція тіла індивідуальна. Можеш почати нове коло, повернутися на головну або звернутися по живу
+                підтримку (у критичному стані — 103).
+              </p>
+              <div class="stack-actions">
+                <button class="primary-action-btn" id="btn-series-restart" type="button">
+                  Спробувати ще одне коло
+                </button>
+                <button class="secondary-btn" id="btn-series-home" type="button">
+                  Повернутися на головну
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MOOD TRACKER + CALENDAR VIEW -->
+        <section class="view" id="view-mood" aria-label="Календар стану та тригери">
+          <div class="hero-copy compact">
+            <h1>Мій стан і календар</h1>
+            <p>Локальний трекер без реєстрації. Натисни «+» будь-де для чекіну за 5 с.</p>
+          </div>
+
+          <!-- Monthly Mood Calendar -->
+          <div class="calendar-card">
+            <div class="cal-header">
+              <button class="cal-nav-btn" id="btn-cal-prev" type="button" aria-label="Попередній місяць">‹</button>
+              <strong id="cal-month-label">Грудень 2026</strong>
+              <button class="cal-nav-btn" id="btn-cal-next" type="button" aria-label="Наступний місяць">›</button>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-legend">
+              <span><i class="dot lvl-low"></i>1–2 важко</span>
+              <span><i class="dot lvl-mid"></i>3 рівно</span>
+              <span><i class="dot lvl-high"></i>4–5 спокій</span>
+            </div>
+          </div>
+
+          <!-- Selected Day Details -->
+          <div class="insight-card" id="day-detail-card">
+            <div class="insight-head">
+              <strong id="selected-day-title">Записи за сьогодні</strong>
+              <button class="text-btn" id="btn-quick-add-selected" type="button">+ Додати</button>
+            </div>
+            <div class="mood-history" id="day-entries-list"></div>
+          </div>
+
+          <!-- 7-Day Mood Trend Chart -->
+          <div class="insight-card" id="mood-trend-card">
+            <div class="insight-head">
+              <strong>Динаміка за 7 днів</strong>
+              <span class="zero-tag" id="trend-avg-badge">—</span>
+            </div>
+            <div class="trend-chart-wrap" id="trend-chart-wrap">
+              <p class="empty-note">Додай кілька відміток через «+ Чекін 5с», щоб побачити динаміку за тиждень.</p>
+            </div>
+          </div>
+
+          <!-- Local Pattern Analysis -->
+          <div class="insight-card" id="mood-insight-card">
+            <div class="insight-head">
+              <strong>Аналіз патернів</strong>
+              <span class="zero-tag">Zero-Data</span>
+            </div>
+            <p id="mood-insight-text">Зроби першу відмітку через кнопку «+», щоб побачити персональні тригери.</p>
+            <p class="efficacy-note hidden" id="efficacy-insight-text"></p>
+          </div>
+
+          <div class="app-footer-note">
+            <p class="mini-disclaimer">Самодопомога, не замінює професійну або медичну допомогу (103).</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Jetpack Compose style Floating Action Button for 5s Check-In -->
+      <button class="compose-fab" id="btn-fab-checkin" type="button" aria-label="Швидкий чекін стану за 5 секунд">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+        </svg>
+        <span>Чекін 5с</span>
+      </button>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Основна навігація">
+        <button class="nav-btn active" data-tab="home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>SOS-допомога</span>
+        </button>
+        <button class="nav-btn" data-tab="mood" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M3 10H21M8 3V7M16 3V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Календар стану</span>
+        </button>
+      </nav>
+
+      <!-- 5-Second Quick Check-In Bottom Sheet (opened by FAB) -->
+      <div class="modal-backdrop hidden" id="modal-checkin" role="dialog" aria-modal="true"
+        aria-labelledby="checkin-modal-title">
+        <div class="modal-sheet">
+          <div class="modal-head">
+            <div>
+              <h2 id="checkin-modal-title">Чекін за 5 секунд</h2>
+              <span class="sheet-subtitle" id="checkin-date-subtitle">Сьогодні</span>
+            </div>
+            <button class="icon-close" id="btn-close-checkin" type="button" aria-label="Закрити">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">Рівень спокою та енергії</label>
+              <div class="mood-scale" id="mood-scale">
+                <button class="mood-level" data-level="1" type="button"><span>1</span><small>Важко</small></button>
+                <button class="mood-level" data-level="2" type="button"><span>2</span><small>Напруга</small></button>
+                <button class="mood-level" data-level="3" type="button"><span>3</span><small>Рівно</small></button>
+                <button class="mood-level" data-level="4" type="button"><span>4</span><small>Добре</small></button>
+                <button class="mood-level" data-level="5" type="button"><span>5</span><small>Спокій</small></button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Що вплинуло? (тригер)</label>
+              <div class="tag-grid" id="mood-tags">
+                <button class="tag-chip" data-tag="Сесія / іспит" type="button">Сесія / іспит</button>
+                <button class="tag-chip" data-tag="Дедлайн" type="button">Дедлайн</button>
+                <button class="tag-chip" data-tag="Новини / тривога" type="button">Новини / тривога</button>
+                <button class="tag-chip" data-tag="Недосип" type="button">Недосип</button>
+                <button class="tag-chip" data-tag="Робота" type="button">Робота</button>
+                <button class="tag-chip" data-tag="Відпочинок" type="button">Відпочинок</button>
+              </div>
+            </div>
+
+            <button class="primary-action-btn" id="btn-save-mood" type="button">Зберегти локально ✓</button>
+            <p class="save-feedback" id="mood-save-msg" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Toast -->
+      <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>

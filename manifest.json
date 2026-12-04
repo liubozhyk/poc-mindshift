@@ -1,0 +1,19 @@
+{
+  "name": "MindShift — Якір",
+  "short_name": "MindShift",
+  "description": "Екстрена цифрова аптечка самодопомоги: швидке подолання гострого стресу за 1 клік, без реєстрації та інтернету.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1117",
+  "theme_color": "#0b1117",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
